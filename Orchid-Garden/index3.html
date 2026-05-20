@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ragam Jenis Anggrek – Orchid Garden Nusantara</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark:  #1b4332;
+      --green-mid:   #2d6a4f;
+      --green-light: #40916c;
+      --green-pale:  #d8f3dc;
+      --gold:        #b89a4a;
+      --gold-light:  #f0d98c;
+      --cream:       #fdfaf4;
+      --text:        #1a1a1a;
+      --muted:       #5a6a60;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--cream); margin: 0; }
+    .topbar { background: var(--green-dark); color: #cde8d8; font-size: .78rem; padding: 6px 0; border-bottom: 2px solid var(--gold); }
+    .topbar a { color: #cde8d8; text-decoration: none; }
+    .topbar a:hover { color: var(--gold-light); }
+    .navbar { background: #fff; box-shadow: 0 2px 12px rgba(27,67,50,.12); padding: 0; position: sticky; top: 0; z-index: 1000; }
+    .navbar-brand { display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; }
+    .brand-logo { width: 52px; height: 52px; background: var(--green-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; flex-shrink: 0; }
+    .brand-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 800; color: var(--green-dark); line-height: 1.2; }
+    .brand-sub { font-size: .7rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+    .nav-link { font-weight: 600; font-size: .88rem; color: var(--green-dark) !important; padding: 22px 16px !important; position: relative; transition: color .2s; }
+    .nav-link::after { content: ''; position: absolute; bottom: 0; left: 16px; right: 16px; height: 3px; background: var(--gold); transform: scaleX(0); transition: transform .25s; }
+    .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+    .page-hero { background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #1a3a2a 100%); padding: 56px 0 48px; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 80% 50%, rgba(184,154,74,.15) 0%, transparent 60%); }
+    .page-hero .breadcrumb-item a { color: rgba(255,255,255,.65); text-decoration: none; }
+    .page-hero .breadcrumb-item.active { color: var(--gold-light); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 800; color: #fff; }
+    .page-hero h1 span { color: var(--gold-light); }
+    .page-hero p { color: rgba(255,255,255,.8); font-size: 1rem; max-width: 560px; line-height: 1.75; }
+    .filter-bar { background: #fff; border-bottom: 1px solid rgba(27,67,50,.1); padding: 14px 0; position: sticky; top: 73px; z-index: 900; }
+    .filter-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+    .filter-btn { flex-shrink: 0; background: var(--green-pale); color: var(--green-mid); border: 1px solid transparent; font-size: .8rem; font-weight: 700; padding: 6px 16px; border-radius: 20px; cursor: pointer; transition: all .2s; white-space: nowrap; }
+    .filter-btn:hover, .filter-btn.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+    .stats-row { background: var(--green-dark); padding: 20px 0; border-top: 3px solid var(--gold); }
+    .stat-item { text-align: center; padding: 4px 0; }
+    .stat-number { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 800; color: var(--gold-light); }
+    .stat-label { font-size: .72rem; font-weight: 600; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+    .genus-section { padding: 64px 0 16px; }
+    .genus-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 2px solid var(--green-pale); }
+    .genus-icon { width: 72px; height: 72px; background: linear-gradient(135deg, var(--green-dark), var(--green-light)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem; flex-shrink: 0; box-shadow: 0 4px 16px rgba(27,67,50,.25); }
+    .genus-tag { display: inline-block; background: var(--green-pale); color: var(--green-mid); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 6px; }
+    .genus-name { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem,3vw,2.1rem); font-weight: 800; color: var(--green-dark); margin: 0 0 6px; }
+    .genus-count { font-size: .8rem; font-weight: 600; color: var(--muted); }
+    .genus-count span { color: var(--gold); font-weight: 700; }
+    .species-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 16px rgba(27,67,50,.08); transition: transform .25s, box-shadow .25s; height: 100%; border: 1px solid rgba(27,67,50,.06); }
+    .species-card:hover { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(27,67,50,.16); }
+    .species-img { width: 100%; height: 200px; background: linear-gradient(135deg, var(--green-pale) 0%, #b7e4c7 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; overflow: hidden; }
+    .species-img img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; transition: transform .4s ease; }
+    .species-card:hover .species-img img { transform: scale(1.05); }
+    .species-img-label { position: absolute; bottom: 10px; right: 10px; background: rgba(27,67,50,.75); color: #fff; font-size: .65rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; backdrop-filter: blur(4px); z-index: 2; }
+    .species-body { padding: 20px; }
+    .species-type { font-size: .68rem; font-weight: 700; color: var(--green-light); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+    .species-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; line-height: 1.35; }
+    .species-desc { font-size: .83rem; color: var(--muted); line-height: 1.7; }
+    .species-footer { padding: 12px 20px; border-top: 1px solid rgba(27,67,50,.07); display: flex; gap: 8px; flex-wrap: wrap; }
+    .species-badge { font-size: .68rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .badge-epifit { background: #e8f5e9; color: #2e7d32; }
+    .badge-litofit { background: #fff8e1; color: #c77c00; }
+    .badge-hibrida { background: #f3e5f5; color: #7b1fa2; }
+    .badge-endemik { background: #fce4ec; color: #c62828; }
+    .badge-terestrial { background: #e3f2fd; color: #1565c0; }
+    .species-list-item { background: #fff; border: 1px solid rgba(27,67,50,.08); border-radius: 10px; padding: 10px 16px; display: flex; align-items: center; gap: 12px; font-size: .88rem; transition: background .15s; }
+    .species-list-item:hover { background: var(--green-pale); }
+    .species-list-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--green-pale); }
+    .species-list-thumb-placeholder { width: 48px; height: 48px; border-radius: 8px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .species-list-name { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; color: var(--green-dark); }
+    .genus-divider { border: none; border-top: 1px solid rgba(27,67,50,.1); margin: 16px 0 0; }
+    #backToTop { position: fixed; bottom: 28px; right: 28px; background: var(--green-dark); color: #fff; width: 46px; height: 46px; border-radius: 50%; border: none; font-size: 1.1rem; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(27,67,50,.3); cursor: pointer; z-index: 999; transition: background .2s; }
+    #backToTop:hover { background: var(--green-light); }
+    footer { background: #111e17; color: rgba(255,255,255,.7); padding: 48px 0 0; }
+    footer h6 { color: var(--gold-light); font-weight: 700; font-size: .83rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 16px; }
+    footer a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    footer a:hover { color: var(--gold-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding: 16px 0; font-size: .78rem; color: rgba(255,255,255,.35); }
+    @media (max-width: 768px) { .genus-header { flex-direction: column; gap: 12px; } }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex gap-3">
+      <span><i class="fa fa-map-marker-alt me-1"></i>Ibu Kota Nusantara (IKN), Kalimantan Timur</span>
+      <span class="d-none d-md-inline">|</span>
+      <span class="d-none d-md-inline"><i class="fa fa-leaf me-1"></i>Lingkungan Hidup &amp; Sumber Daya Alam OIKN</span>
+    </div>
+    <div class="d-flex gap-3">
+      <a href="#"><i class="fab fa-instagram me-1"></i>Instagram</a>
+      <a href="#"><i class="fab fa-facebook me-1"></i>Facebook</a>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="orchid-garden-nusantara.html">
+      <div class="brand-logo">🌸</div>
+      <div>
+        <div class="brand-title">Orchid Garden Nusantara</div>
+        <div class="brand-sub">Taman Konservasi Anggrek • IKN</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="orchid-garden-nusantara.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="orchid-garden-nusantara.html#tentang">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">Koleksi Anggrek</a></li>
+        <li class="nav-item"><a class="nav-link" href="orchid-garden-nusantara.html#layanan">Layanan</a></li>
+        <li class="nav-item"><a class="nav-link" href="orchid-garden-nusantara.html#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="container" style="position:relative;z-index:2;">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0" style="background:none;padding:0;">
+        <li class="breadcrumb-item"><a href="orchid-garden-nusantara.html">Beranda</a></li>
+        <li class="breadcrumb-item active">Ragam Jenis Anggrek</li>
+      </ol>
+    </nav>
+    <h1>Ragam <span>Jenis Anggrek</span></h1>
+    <p>Lebih dari 40 jenis anggrek dari berbagai genus tumbuh dan terpelihara di Orchid Garden Nusantara — mencerminkan kekayaan flora tropis Indonesia.</p>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="container">
+    <div class="row text-center g-2">
+      <div class="col-6 col-md-3 stat-item"><div class="stat-number">40+</div><div class="stat-label">Total Spesies</div></div>
+      <div class="col-6 col-md-3 stat-item"><div class="stat-number">14</div><div class="stat-label">Genus Koleksi</div></div>
+      <div class="col-6 col-md-3 stat-item"><div class="stat-number">3</div><div class="stat-label">Hibrida Unggulan</div></div>
+      <div class="col-6 col-md-3 stat-item"><div class="stat-number">IKN</div><div class="stat-label">Ibu Kota Nusantara</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="container">
+    <div class="filter-scroll">
+      <button class="filter-btn active" onclick="filterGenus('all',this)">Semua Genus</button>
+      <button class="filter-btn" onclick="filterGenus('cymbidium',this)">Cymbidium</button>
+      <button class="filter-btn" onclick="filterGenus('dendrobium',this)">Dendrobium</button>
+      <button class="filter-btn" onclick="filterGenus('bulbophyllum',this)">Bulbophyllum</button>
+      <button class="filter-btn" onclick="filterGenus('papilionanthe',this)">Papilionanthe</button>
+      <button class="filter-btn" onclick="filterGenus('phalaenopsis',this)">Phalaenopsis</button>
+      <button class="filter-btn" onclick="filterGenus('arachnis',this)">Arachnis</button>
+      <button class="filter-btn" onclick="filterGenus('bromheadia',this)">Bromheadia</button>
+      <button class="filter-btn" onclick="filterGenus('coelogyne',this)">Coelogyne</button>
+      <button class="filter-btn" onclick="filterGenus('dipodium',this)">Dipodium</button>
+      <button class="filter-btn" onclick="filterGenus('eria',this)">Eria</button>
+      <button class="filter-btn" onclick="filterGenus('eulophia',this)">Eulophia</button>
+      <button class="filter-btn" onclick="filterGenus('phaius',this)">Phaius</button>
+      <button class="filter-btn" onclick="filterGenus('rhynchostylis',this)">Rhynchostylis</button>
+      <button class="filter-btn" onclick="filterGenus('vanda',this)">Vanda</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- CYMBIDIUM -->
+  <div class="genus-section" id="genus-cymbidium" data-genus="cymbidium">
+    <div class="genus-header">
+      <div class="genus-icon">🌸</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Cymbidium</h2>
+        <p class="genus-count">Menampilkan <span>3 spesies</span> koleksi</p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Anggrek dengan tandan bunga panjang dan bunga bergerombol indah. Tersebar luas di Asia Tenggara termasuk Indonesia, populer sebagai tanaman hias bernilai tinggi.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">🌼<span class="species-img-label">Epifit / Litofit</span></div>
+          <div class="species-body">
+            <div class="species-type">Cymbidium</div>
+            <div class="species-name">Cymbidium bicolor</div>
+            <p class="species-desc">Anggrek epifit hingga litofit yang tersebar di kawasan Asia Tenggara termasuk Indonesia. Memiliki tandan bunga panjang dengan banyak bunga kecil berwarna kuning kehijauan hingga coklat.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span><span class="species-badge badge-litofit">Litofit</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">🌻<span class="species-img-label">Epifit Tropis</span></div>
+          <div class="species-body">
+            <div class="species-type">Cymbidium</div>
+            <div class="species-name">Cymbidium finlaysonianum</div>
+            <p class="species-desc">Anggrek epifit tropis yang tersebar di Asia Tenggara termasuk Indonesia. Memiliki tandan bunga panjang menggantung hingga lebih dari satu meter, dengan bunga kecil rapat berwarna kuning kehijauan.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span><span class="species-badge badge-endemik">Asia Tenggara</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">🌷<span class="species-img-label">Epifit Tropis</span></div>
+          <div class="species-body">
+            <div class="species-type">Cymbidium</div>
+            <div class="species-name">Cymbidium aloifolium</div>
+            <p class="species-desc">Anggrek epifit tropis yang tersebar di Asia Selatan dan Tenggara termasuk Indonesia. Memiliki tandan bunga menggantung padat dengan bunga kecil kuning bercorak merah atau coklat.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span></div>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- DENDROBIUM -->
+  <div class="genus-section" id="genus-dendrobium" data-genus="dendrobium">
+    <div class="genus-header">
+      <div class="genus-icon">🌺</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Dendrobium</h2>
+        <p class="genus-count">Menampilkan <span>17 spesies &amp; hibrida</span> koleksi</p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Genus terbesar anggrek Indonesia dengan ratusan spesies. Koleksi mencakup spesies alami maupun hibrida unggulan hasil persilangan bernilai tinggi.</p>
+      </div>
+    </div>
+    <div class="row g-4 mb-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Dendrobium bracteosum.jpeg" alt="Dendrobium plicatile" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Epifit / Litofit</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Dendrobium · Spesies Alami</div>
+            <div class="species-name">Dendrobium plicatile</div>
+            <p class="species-desc">Anggrek epifit/litofit dari kelompok Dendrobium yang memiliki hubungan taksonomi erat dengan genus Flickingeria. Dikenal dengan bunga kecil dan adaptasi kuat terhadap lingkungan terbuka.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span><span class="species-badge badge-litofit">Litofit</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Dendrobium crumentatum.jpeg" alt="Dendrobium crumenatum" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Sympodial</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Dendrobium · Spesies Alami</div>
+            <div class="species-name">Dendrobium crumenatum</div>
+            <p class="species-desc">Terkenal karena fenomena berbunga massal serentak setelah hujan atau penurunan suhu mendadak. Bunga berwarna putih harum menyerupai burung merpati, menjadikannya salah satu spesies paling unik.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Dendrobium nandia anandita x aiko yumna.jpeg" alt="Dendrobium Nandia Anindhiya x Aiko Yumna" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Hibrida Kompleks</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Dendrobium · Hibrida</div>
+            <div class="species-name">Dendrobium Nandia Anindhiya × Aiko Yumna</div>
+            <p class="species-desc">Hibrida kompleks tipe spatulata (antelope type) dengan bentuk bunga unik — petal memanjang dan sering melintir — serta warna kontras yang kuat dan mencolok.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-hibrida">Hibrida</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Dendrobium mpu gandring x kick covid.jpeg" alt="Dendrobium Mpu Gandring x Kick Covid" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Hibrida Cane</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Dendrobium · Hibrida</div>
+            <div class="species-name">Dendrobium Mufidah JK × Health Hero</div>
+            <p class="species-desc">Hibrida tipe cane dendrobium yang dikembangkan untuk bunga potong dan display ornamental. Berkarakter bunga mencolok, produktivitas tinggi, dan daya adaptasi luas terhadap berbagai kondisi lingkungan.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-hibrida">Hibrida</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-weight:700;color:var(--green-dark);margin-bottom:12px;font-size:.9rem;"><i class="fa fa-list me-2" style="color:var(--gold);"></i>Spesies &amp; Hibrida Lainnya dalam Koleksi</p>
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dendrobium Tiara beauty x cut nyak dien.jpeg" alt="" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dendrobium tiara beauty × cut nyak dien</span>
+          <span class="species-badge badge-hibrida ms-auto">Hibrida</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dendrobium arendanggeren x jade fancy mutasi.jpeg" alt="" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dendrobium arendanggeren × jade fancy mutasi</span>
+          <span class="species-badge badge-hibrida ms-auto">Hibrida</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌸</div>
+          <span class="species-list-name">Dendrobium jade fancy mutasi</span>
+          <span class="species-badge badge-hibrida ms-auto">Hibrida</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dendrobium cover king.jpeg" alt="" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dendrobium cover king</span>
+          <span class="species-badge badge-hibrida ms-auto">Hibrida</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌸</div>
+          <span class="species-list-name">Dendrobium suzzane neil</span>
+          <span class="species-badge badge-hibrida ms-auto">Hibrida</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dendrobium bracteosum.jpeg" alt="" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dendrobium bracteosum</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌿</div>
+          <span class="species-list-name">Dendrobium spurium</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌿</div>
+          <span class="species-list-name">Dendrobium macrostachyum</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dendrobium purpureum.jpeg" alt="" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dendrobium purpureum</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌿</div>
+          <span class="species-list-name">Dendrobium subulatum</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dendrobium aureilobum.jpeg" alt="" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dendrobium aureilobum</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dendrobium barbatum.heic" alt="" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dendrobium barbatum</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- BULBOPHYLLUM -->
+  <div class="genus-section" id="genus-bulbophyllum" data-genus="bulbophyllum">
+    <div class="genus-header">
+      <div class="genus-icon">🌿</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Bulbophyllum</h2>
+        <p class="genus-count">Menampilkan <span>5 spesies</span> koleksi</p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Salah satu genus anggrek terbesar dan paling beragam di dunia. Semua spesies berstatus epifit dengan bunga unik dan mekanisme penyerbukan khas yang melibatkan serangga melalui labellum yang dapat bergerak.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Bulbophyllum bicarii.jpeg" alt="Bulbophyllum bicarium" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Epifit</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Bulbophyllum · Epifit</div>
+            <div class="species-name">Bulbophyllum bicarium</div>
+            <p class="species-desc">Memiliki bentuk bunga unik dan tidak simetris, dilengkapi labellum yang dapat bergerak (hinged lip), serta menunjukkan adaptasi khas dalam proses penyerbukan oleh serangga.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Bulbophyllum macranthum.jpeg" alt="Bulbophyllum macranthum" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Epifit</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Bulbophyllum · Epifit</div>
+            <div class="species-name">Bulbophyllum macranthum</div>
+            <p class="species-desc">Memiliki bunga berukuran besar dengan bentuk tidak biasa dan struktur yang kompleks, disertai labellum yang dapat bergerak serta mekanisme penyerbukan khas yang melibatkan serangga.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Bulbophyllum brienianum.jpeg" alt="Bulbophyllum brienianum" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Epifit</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Bulbophyllum · Epifit</div>
+            <div class="species-name">Bulbophyllum brienianum</div>
+            <p class="species-desc">Anggrek epifit dengan bunga kecil berstruktur kompleks, dilengkapi labellum yang dapat bergerak (hinged lip), serta adaptasi khusus dalam proses penyerbukan oleh serangga.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Bulbophyllum lobii.jpeg" alt="Bulbophyllum lobbii" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Epifit</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Bulbophyllum · Epifit</div>
+            <div class="species-name">Bulbophyllum lobbii</div>
+            <p class="species-desc">Spesies cukup terkenal dengan bunga relatif besar dibandingkan spesies lain dalam genus ini. Berwarna kuning hingga oranye mencolok, dengan labellum yang dapat bergerak sebagai bagian dari mekanisme penyerbukan.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">
+            <img src="images/orchid/Bulbophyllum biflorum.jpeg" alt="Bulbophyllum biflorum" loading="lazy" onerror="this.style.display='none'">
+            <span class="species-img-label">Bi-flowered</span>
+          </div>
+          <div class="species-body">
+            <div class="species-type">Bulbophyllum · Epifit</div>
+            <div class="species-name">Bulbophyllum biflorum</div>
+            <p class="species-desc">Anggrek epifit dengan bunga kecil berstruktur kompleks, sering menghasilkan dua bunga dalam satu tangkai (bi-flowered), dilengkapi labellum bergerak sebagai bagian dari mekanisme penyerbukan unik.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Epifit</span></div>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- PAPILIONANTHE -->
+  <div class="genus-section" id="genus-papilionanthe" data-genus="papilionanthe">
+    <div class="genus-header">
+      <div class="genus-icon">🦋</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Papilionanthe</h2>
+        <p class="genus-count">Menampilkan <span>2 spesies</span> koleksi</p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Anggrek monopodial dari kelompok Vanda alliance dengan bunga cantik berwarna ungu-merah muda. Sering dijadikan bunga potong berkualitas ekspor.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">🌸<span class="species-img-label">Monopodial</span></div>
+          <div class="species-body">
+            <div class="species-type">Papilionanthe · Monopodial</div>
+            <div class="species-name">Papilionanthe hookeriana</div>
+            <p class="species-desc">Anggrek monopodial dari kelompok Vanda alliance dengan bunga berwarna merah muda (pink) yang elegan. Habitus tinggi dan tegak, serta menunjukkan adaptasi unik terhadap habitat rawa dan lahan basah.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-terestrial">Lahan Basah</span></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-card">
+          <div class="species-img">💜<span class="species-img-label">Monopodial</span></div>
+          <div class="species-body">
+            <div class="species-type">Papilionanthe · Monopodial</div>
+            <div class="species-name">Papilionanthe tricuspidata</div>
+            <p class="species-desc">Anggrek monopodial dengan daun silindris (terete), habitus ramping dan memanjang, serta bunga berwarna ungu hingga violet dengan bentuk relatif sempit — berbeda jelas dari P. hookeriana.</p>
+          </div>
+          <div class="species-footer"><span class="species-badge badge-epifit">Monopodial</span></div>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- PHALAENOPSIS -->
+  <div class="genus-section" id="genus-phalaenopsis" data-genus="phalaenopsis">
+    <div class="genus-header">
+      <div class="genus-icon">🌺</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Phalaenopsis</h2>
+        <p class="genus-count">Koleksi <span>spesies alami &amp; hibrida</span></p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;"><em>Phalaenopsis amabilis</em> — anggrek bulan — merupakan flora nasional Indonesia. Bunga bertahan lama, bentuk elegan, dan cocok sebagai tanaman hias maupun bunga potong premium.</p>
+      </div>
+    </div>
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌸</div>
+          <span class="species-list-name">Phalaenopsis amabilis</span>
+          <span class="species-badge badge-endemik ms-auto">Flora Nasional</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Phalaenopsis fimbriata.jpg" alt="Phalaenopsis fimbriata" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Phalaenopsis fimbriata</span>
+          <span class="species-badge badge-epifit ms-auto">Alami</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌸</div>
+          <span class="species-list-name">Phalaenopsis spp. (hibrida)</span>
+          <span class="species-badge badge-hibrida ms-auto">Hibrida</span>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- ARACHNIS -->
+  <div class="genus-section" id="genus-arachnis" data-genus="arachnis">
+    <div class="genus-header">
+      <div class="genus-icon">🕷️</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Arachnis</h2>
+        <p class="genus-count">Koleksi <span>spesies scorpion orchid</span></p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Dikenal sebagai "anggrek laba-laba" karena bentuk bunga unik menyerupai kaki laba-laba. Tumbuh menjalar dan sangat menyukai paparan sinar matahari penuh.</p>
+      </div>
+    </div>
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Arachnis celebica.jpeg" alt="Arachnis celebica" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Arachnis celebica</span>
+          <span class="species-badge badge-epifit ms-auto">Epifit</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🕷️</div>
+          <span class="species-list-name">Arachnis flos-aeris</span>
+          <span class="species-badge badge-epifit ms-auto">Epifit</span>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- BROMHEADIA -->
+  <div class="genus-section" id="genus-bromheadia" data-genus="bromheadia">
+    <div class="genus-header">
+      <div class="genus-icon">🌾</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Bromheadia</h2>
+        <p class="genus-count">Koleksi <span>spesies terestrial</span></p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Anggrek terestrial yang khas ekosistem lahan gambut dan hutan sekunder Kalimantan serta Sumatera. Tumbuh langsung di tanah atau substrat organik yang lembab.</p>
+      </div>
+    </div>
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌾</div>
+          <span class="species-list-name">Bromheadia finlaysoniana</span>
+          <span class="species-badge badge-terestrial ms-auto">Terestrial</span>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- COELOGYNE -->
+  <div class="genus-section" id="genus-coelogyne" data-genus="coelogyne">
+    <div class="genus-header">
+      <div class="genus-icon">🖤</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Coelogyne</h2>
+        <p class="genus-count">Koleksi <span>termasuk spesies langka</span></p>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;"><em>Coelogyne pandurata</em> — anggrek hitam khas Kalimantan — menjadi primadona koleksi. Bunga berwarna langka dengan labellum hitam pekat dan aroma memukau yang sulit ditemukan di alam liar.</p>
+      </div>
+    </div>
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🖤</div>
+          <span class="species-list-name">Coelogyne pandurata</span>
+          <span class="species-badge badge-endemik ms-auto">Khas Kalimantan</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <div class="species-list-thumb-placeholder">🌿</div>
+          <span class="species-list-name">Coelogyne spp.</span>
+          <span class="species-badge badge-epifit ms-auto">Epifit</span>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-5"/>
+  </div>
+
+  <!-- DIPODIUM -->
+  <div class="genus-section" id="genus-dipodium" data-genus="dipodium">
+    <div class="genus-header">
+      <div class="genus-icon">🌱</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Dipodium</h2>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Anggrek mikoriza yang hidup tanpa klorofil, bergantung pada jamur tanah untuk nutrisinya. Termasuk spesies langka yang sulit dibudidayakan.</p>
+      </div>
+    </div>
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Dipodium pictum.jpeg" alt="Dipodium pictum" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Dipodium pictum</span>
+          <span class="species-badge badge-terestrial ms-auto">Mikoriza</span>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-2"/>
+  </div>
+
+  <!-- ERIA -->
+  <div class="genus-section" id="genus-eria" data-genus="eria">
+    <div class="genus-header">
+      <div class="genus-icon">🌸</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Eria</h2>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Genus anggrek epifit dengan bunga berbulu halus (trikoma) di seluruh permukaannya — memberikan tekstur unik yang membedakannya dari genus lain.</p>
+      </div>
+    </div>
+    <div class="row g-2">
+      <div class="col-sm-6 col-lg-4">
+        <div class="species-list-item">
+          <img src="images/orchid/Eria javanica.jpeg" alt="Eria javanica" class="species-list-thumb" onerror="this.style.display='none'">
+          <span class="species-list-name">Eria javanica</span>
+          <span class="species-badge badge-epifit ms-auto">Epifit</span>
+        </div>
+      </div>
+    </div>
+    <hr class="genus-divider mt-2"/>
+  </div>
+
+  <!-- EULOPHIA -->
+  <div class="genus-section" id="genus-eulophia" data-genus="eulophia">
+    <div class="genus-header">
+      <div class="genus-icon">🌼</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Eulophia</h2>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Anggrek terestrial tersebar luas di wilayah tropis Asia dan Afrika, tumbuh di padang terbuka dan hutan sekunder dengan pseudobulb yang menyimpan cadangan air.</p>
+      </div>
+    </div>
+    <hr class="genus-divider mt-2"/>
+  </div>
+
+  <!-- PHAIUS -->
+  <div class="genus-section" id="genus-phaius" data-genus="phaius">
+    <div class="genus-header">
+      <div class="genus-icon">🌷</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Phaius</h2>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;line-height:1.7;margin:6px 0 0;">Anggrek terestrial besar dengan bunga mencolok berwarna coklat-putih. Salah satu anggrek tertua yang dibudidayakan manusia dan sering disebut "swamp orchid".</p>
+      </div>
+    </div>
+    <hr class="genus-divider mt-2"/>
+  </div>
+
+  <!-- RHYNCHOSTYLIS -->
+  <div class="genus-section" id="genus-rhynchostylis" data-genus="rhynchostylis">
+    <div class="genus-header">
+      <div class="genus-icon">🍇</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Rhynchostylis</h2>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Dikenal sebagai "foxtail orchid" karena tandan bunga padat mirip ekor rubah. Bunga kecil-kecil beraroma harum dengan warna ungu-putih yang segar dan menarik.</p>
+      </div>
+    </div>
+    <hr class="genus-divider mt-2"/>
+  </div>
+
+  <!-- VANDA -->
+  <div class="genus-section" id="genus-vanda" data-genus="vanda">
+    <div class="genus-header">
+      <div class="genus-icon">💜</div>
+      <div>
+        <div class="genus-tag">Genus</div>
+        <h2 class="genus-name">Vanda</h2>
+        <p style="color:var(--muted);font-size:.88rem;max-width:620px;margin:6px 0 0;line-height:1.7;">Anggrek epifit monopodial dengan bunga besar berwarna-warni spektakuler. Tumbuh menggantung tanpa media tanah di bawah sinar matahari penuh — salah satu genus paling ikonik dalam dunia anggrek.</p>
+      </div>
+    </div>
+    <hr class="genus-divider mt-2"/>
+  </div>
+
+</div>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa fa-arrow-up"></i>
+</button>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div style="width:44px;height:44px;background:var(--green-mid);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;">🌸</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:800;color:#fff;">Orchid Garden Nusantara</div>
+        </div>
+        <p style="font-size:.85rem;line-height:1.8;">Kawasan taman konservasi anggrek di Ibu Kota Nusantara, di bawah naungan Lingkungan Hidup dan Sumber Daya Alam OIKN.</p>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6>Navigasi</h6>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li class="mb-2"><a href="orchid-garden-nusantara.html">Beranda</a></li>
+          <li class="mb-2"><a href="#">Koleksi Anggrek</a></li>
+          <li class="mb-2"><a href="orchid-garden-nusantara.html#layanan">Layanan</a></li>
+          <li class="mb-2"><a href="orchid-garden-nusantara.html#kontak">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <h6>Genus Unggulan</h6>
+        <ul style="list-style:none;padding:0;margin:0;">
+          <li class="mb-2"><a href="#genus-cymbidium">Cymbidium</a></li>
+          <li class="mb-2"><a href="#genus-dendrobium">Dendrobium</a></li>
+          <li class="mb-2"><a href="#genus-phalaenopsis">Phalaenopsis</a></li>
+          <li class="mb-2"><a href="#genus-coelogyne">Coelogyne</a></li>
+          <li class="mb-2"><a href="#genus-vanda">Vanda</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6>Kontak</h6>
+        <p style="font-size:.85rem;"><i class="fa fa-map-marker-alt me-2" style="color:var(--gold);"></i>Ibu Kota Nusantara, Kaltim</p>
+        <p style="font-size:.85rem;"><i class="fa fa-envelope me-2" style="color:var(--gold);"></i>orchidgarden@ikn.go.id</p>
+        <div class="d-flex gap-3 mt-2">
+          <a href="#" style="color:var(--gold-light);font-size:1.2rem;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color:var(--gold-light);font-size:1.2rem;"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2025 Orchid Garden Nusantara – Lingkungan Hidup &amp; Sumber Daya Alam OIKN</span>
+      <span>Ibu Kota Nusantara, Kalimantan Timur</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  function filterGenus(genus, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.genus-section').forEach(sec => {
+      sec.style.display = (genus === 'all' || sec.dataset.genus === genus) ? '' : 'none';
+    });
+    if (genus !== 'all') {
+      const target = document.getElementById('genus-' + genus);
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+  }
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => { btn.style.display = window.scrollY > 400 ? 'flex' : 'none'; });
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Interaktif IKN - Kalimantan Timur</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; }
+    .hero { background: linear-gradient(135deg, #1e3799, #0c2461); color: white; padding: 40px 0; text-align: center; }
+    #map { height: 600px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 2px solid #fff; }
+    .map-wrapper { position: relative; margin-top: -30px; }
+    .btn-fullscreen { position: absolute; top: 20px; right: 20px; z-index: 1000; font-weight: bold; }
+    .leaflet-top.leaflet-right {
+        margin-top: 50px !important;
+        margin-right: 12px !important;
+    }
+    .map-wrapper.fullscreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background: #fff; }
+    .map-wrapper.fullscreen #map { height: 100%; border-radius: 0; }
+    .legend {
+        padding: 6px 8px;
+        font: 14px/16px Arial, Helvetica, sans-serif;
+        background: rgba(255,255,255,0.9);
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        border-radius: 5px;
+        line-height: 24px;
+        color: #555;
+    }
+    .legend i { width: 18px; height: 18px; float: left; margin-right: 8px; opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Monitoring Area Penanaman</h1>
+    <p class="lead">Visualisasi Data GIS untuk Wilayah IKN Nusantara</p>
+  </div>
+</section>
+
+<div class="container pb-5">
+  <div class="map-wrapper" id="mapWrapper">
+    <button id="btnFullscreen" class="btn btn-light btn-sm btn-fullscreen" onclick="toggleFullscreen()">
+      ⛶ Fullscreen
+    </button>
+    <div id="map"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="data.js"></script>
+
+<script>
+  function getColor(d) {
+      return d === 'MIF'          ? '#e74c3c' :
+             d === 'API'          ? '#f1c40f' :
+             d === 'ASN 1'        ? '#2ecc71' :
+             d === 'ASN 3 Tower 2'? '#9b59b6' :
+                                    '#3498db' ;
+  }
+
+  var map = L.map('map').setView([-0.9650, 116.7080], 14);
+
+  var esriBase = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+  var esriAttr = 'Tiles &copy; <a href="https://www.esri.com/">Esri</a>';
+  var googleAttr = 'Imagery &copy; <a href="https://maps.google.com">Google</a>';
+
+  // Google — coverage penuh zoom tinggi di IKN
+  var googleSatellite = L.tileLayer(
+    'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+      attribution: googleAttr,
+      maxNativeZoom: 21, maxZoom: 22
+  });
+
+  var googleHybrid = L.tileLayer(
+    'https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+      attribution: googleAttr + ' (Hybrid)',
+      maxNativeZoom: 21, maxZoom: 22
+  });
+
+  var googleStreet = L.tileLayer(
+    'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      attribution: googleAttr,
+      maxNativeZoom: 21, maxZoom: 22
+  });
+
+  // ESRI — pilihan tambahan
+  var esriTopo = L.tileLayer(
+    esriBase + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: esriAttr + ' &mdash; Esri, HERE, Garmin, FAO, NOAA, USGS',
+      maxNativeZoom: 19, maxZoom: 22
+  });
+
+  var esriStreet = L.tileLayer(
+    esriBase + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: esriAttr + ' &mdash; Esri, HERE, Garmin',
+      maxNativeZoom: 19, maxZoom: 22
+  });
+
+  var esriGray = L.tileLayer(
+    esriBase + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: esriAttr,
+      maxNativeZoom: 16, maxZoom: 22
+  });
+
+  // Default: Google Satellite (coverage IKN terlengkap)
+  googleSatellite.addTo(map);
+
+  var layerMHHT = L.geoJSON(dataPenanaman, {
+    style: function(feature) {
+      return {
+        fillColor: getColor(feature.properties.Ket),
+        weight: 2, opacity: 1, color: 'white', dashArray: '3', fillOpacity: 0.7
+      };
+    },
+    onEachFeature: function (feature, layer) {
+      layer.bindPopup(`
+        <div style="min-width:150px">
+          <h6 class="mb-1">Detail Area</h6>
+          <hr class="my-1">
+          <b>Keterangan:</b> ${feature.properties.Ket}<br>
+          <b>Luas:</b> ${feature.properties.Luas5 || 'N/A'} m²
+        </div>
+      `);
+      layer.on('mouseover', function() { this.setStyle({ fillOpacity: 0.9, weight: 3, color: '#000' }); });
+      layer.on('mouseout',  function() { layerMHHT.resetStyle(this); });
+    }
+  }).addTo(map);
+
+  if (dataPenanaman.features.length > 0) map.fitBounds(layerMHHT.getBounds());
+
+  var basemaps = {
+    "🛰️ Google Satellite" : googleSatellite,
+    "🛰️ Google Hybrid"    : googleHybrid,
+    "🏙️ Google Street"    : googleStreet,
+    "🗺️ ESRI Topographic" : esriTopo,
+    "🏙️ ESRI Street Map"  : esriStreet,
+    "⬜ ESRI Light Gray"   : esriGray
+  };
+  L.control.layers(basemaps, { "Area Penanaman": layerMHHT }, { position: 'topright', collapsed: false }).addTo(map);
+
+  var legend = L.control({position: 'bottomright'});
+  legend.onAdd = function(map) {
+      var div = L.DomUtil.create('div', 'legend');
+      var cats = ['MIF', 'API', 'ASN 1', 'ASN 3 Tower 2'];
+      div.innerHTML = '<strong>Legenda</strong><br>';
+      cats.forEach(function(c) {
+          div.innerHTML += '<i style="background:' + getColor(c) + '"></i> ' + c + '<br>';
+      });
+      return div;
+  };
+  legend.addTo(map);
+
+  function toggleFullscreen() {
+    var wrapper = document.getElementById("mapWrapper");
+    var button  = document.getElementById("btnFullscreen");
+    wrapper.classList.toggle("fullscreen");
+    button.innerHTML = wrapper.classList.contains("fullscreen") ? "✖ Exit Fullscreen" : "⛶ Fullscreen";
+    setTimeout(function() { map.invalidateSize(); }, 300);
+  }
+
+  if (navigator.geolocation) {
+    map.on('locationfound', function(e) {
+      L.circle(e.latlng, e.accuracy).addTo(map).bindPopup("Lokasi Kamu");
+    });
+    map.locate();
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

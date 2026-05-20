@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Interaktif RHL IKN - Nusantara</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-clean: #3b82f6;
+      --secondary-clean: #10b981;
+      --accent-clean: #f59e0b;
+      --danger-clean: #ef4444;
+      --gray-clean: #6b7280;
+      --bg-clean: #f8fafc;
+      --card-clean: rgba(255,255,255,0.95);
+      --shadow-clean: 0 10px 40px rgba(0,0,0,0.08);
+      --border-clean: rgba(0,0,0,0.06);
+    }
+
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      min-height: 100vh;
+    }
+    
+    .hero { 
+      background: linear-gradient(135deg, var(--primary-clean), #1e40af); 
+      color: white; 
+      padding: 80px 0; 
+      text-align: center;
+      box-shadow: var(--shadow-clean);
+    }
+    
+    .hero h1 { 
+      font-weight: 700; 
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    #map { 
+      height: 70vh; 
+      border-radius: 24px; 
+      box-shadow: var(--shadow-clean); 
+      border: 1px solid rgba(255,255,255,0.8);
+      margin-bottom: 24px;
+      background: #f8fafc;
+    }
+    
+    .map-container { position: relative; }
+    
+    .btn-fullscreen { 
+      position: absolute; 
+      top: 20px; 
+      right: 20px; 
+      z-index: 1000; 
+      background: var(--card-clean);
+      border: 2px solid rgba(255,255,255,0.8);
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      padding: 8px 16px;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-fullscreen:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .map-container.fullscreen { 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      z-index: 9999; 
+      background: #f8fafc;
+      padding: 24px;
+    }
+    
+    .card { 
+      border: none; 
+      border-radius: 20px; 
+      box-shadow: var(--shadow-clean);
+      background: var(--card-clean);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    
+    .legend {
+      padding: 16px;
+      background: var(--card-clean);
+      box-shadow: var(--shadow-clean);
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    
+    .legend i { 
+      width: 20px; 
+      height: 20px; 
+      float: left; 
+      margin-right: 12px; 
+      border-radius: 6px;
+      border: 2px solid rgba(255,255,255,0.8);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .stats-card {
+      background: linear-gradient(135deg, var(--primary-clean), #1e40af);
+      color: white;
+      border-radius: 20px;
+      padding: 24px;
+      transition: transform 0.2s ease;
+    }
+    
+    .stats-card:hover {
+      transform: translateY(-4px);
+    }
+    
+    .layer-control .form-check { 
+      margin-bottom: 12px; 
+      padding: 8px 12px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .layer-control .form-check:hover {
+      background: rgba(59,130,246,0.05);
+    }
+    
+    .layer-control .form-check-input:checked {
+      background-color: var(--primary-clean);
+      border-color: var(--primary-clean);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+    
+    .info-panel {
+      background: var(--card-clean);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-clean);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .form-check-label {
+      font-weight: 500;
+      color: #374151;
+    }
+    
+    @media (max-width: 768px) {
+      #map { height: 60vh; border-radius: 16px; }
+      .hero { padding: 60px 0; }
+      .stats-card { margin-bottom: 16px; }
+    }
+  </style>
+</head>
+
+<!-- [BODY CONTENT SAMA seperti sebelumnya, hanya ganti fungsi getColor] -->
+
+<script>
+  // 🎨 PALET WARNA CLEAN & PROFESSIONAL
+  function getColor(kategori) {
+    const colors = {
+      'TH 2022': '#10b981',      // Emerald Green (Soft)
+      'TH 2025': '#3b82f6',      // Blue Sky (Clean)
+      'Kemenhut': '#f59e0b',     // Amber (Warm)
+      'Swasta': '#ef4444'        // Rose Red (Subtle)
+    };
+    return colors[kategori] || '#9ca3af'; // Gray-400 fallback
+  }
+
+  // [SELAINNYA SAMA PERSIS seperti kode sebelumnya...]
+  
+  // Update legend dengan style clean
+  function updateLegend() {
+    const legendContent = document.getElementById('legendContent');
+    legendContent.innerHTML = '<div class="fw-semibold text-lg mb-3 pb-2 border-bottom">Legenda Layer</div>';
+    
+    Object.keys(layerGroups).forEach(kategori => {
+      const isActive = document.getElementById(`layer${kategori.replace(/\s+/g, '')}`).checked;
+      legendContent.innerHTML += `
+        <div class="d-flex align-items-center mb-3 p-2 rounded-2 ${!isActive ? 'opacity-50' : ''}">
+          <i style="background:${getColor(kategori)}"></i>
+          <div class="ms-3 flex-grow-1">
+            <div class="fw-semibold text-sm">${kategori}</div>
+            <div class="text-xs opacity-75">${isActive ? 'Aktif' : 'Nonaktif'}</div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // [KODE LAINNYA TETAP SAMA...]
+</script>
+
+<!-- Tambahkan Inter font untuk lebih clean -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8 mx-auto">
+        <i class="fas fa-map-marked-alt fa-4x mb-4 d-block opacity-90"></i>
+        <h1 class="display-4 fw-bold mb-4">Peta Interaktif RHL IKN</h1>
+        <p class="lead fs-4 mb-4 opacity-90">Rencana Hak Guna Hutan<br>Ibu Kota Nusantara</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <span class="badge bg-light text-dark px-3 py-2 fs-6">
+            <i class="fas fa-leaf me-1"></i>Monitoring Hutan
+          </span>
+          <span class="badge bg-light text-dark px-3 py-2 fs-6">
+            <i class="fas fa-layer-group me-1"></i>GIS Interaktif
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container-fluid pb-5 px-4">
+  <!-- Stats Row -->
+  <div class="row g-4 mb-5">
+    <div class="col-lg-3 col-md-6">
+      <div class="stats-card text-center h-100">
+        <i class="fas fa-chart-area fa-3x mb-3 opacity-90"></i>
+        <h3 class="display-6 fw-bold mb-1" id="totalArea">0 <small class="fs-6">Ha</small></h3>
+        <p class="mb-0 opacity-90 fs-6">Total Luas</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="stats-card text-center h-100">
+        <i class="fas fa-layer-group fa-3x mb-3 opacity-90"></i>
+        <h3 class="display-6 fw-bold mb-1" id="totalLayers">4</h3>
+        <p class="mb-0 opacity-90 fs-6">Tersedia</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="stats-card text-center h-100">
+        <i class="fas fa-shapes fa-3x mb-3 opacity-90"></i>
+        <h3 class="display-6 fw-bold mb-1" id="totalPolygons">0</h3>
+        <p class="mb-0 opacity-90 fs-6">Poligon</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="stats-card text-center h-100">
+        <i class="fas fa-toggle-on fa-3x mb-3 opacity-90"></i>
+        <h3 class="display-6 fw-bold mb-1" id="activeLayers">0</h3>
+        <p class="mb-0 opacity-90 fs-6">Aktif</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Map Column -->
+    <div class="col-lg-9">
+      <div class="map-container" id="mapContainer">
+        <button id="btnFullscreen" class="btn btn-fullscreen shadow-sm">
+          <i class="fas fa-expand-arrows-alt me-1"></i>
+          Fullscreen
+        </button>
+        <div id="map"></div>
+      </div>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="col-lg-3">
+      <!-- Layer Control -->
+      <div class="card layer-control h-100">
+        <div class="card-header bg-gradient text-white border-0" 
+             style="background: linear-gradient(135deg, var(--primary-clean), #1e40af) !important;">
+          <i class="fas fa-layer-group me-2"></i>
+          <strong>Pilih Layer</strong>
+        </div>
+        <div class="card-body p-3 pt-4" style="max-height: 420px; overflow-y: auto;">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="layerTH2022" checked>
+            <label class="form-check-label d-flex align-items-center" for="layerTH2022">
+              <div class="me-3 p-2 rounded-circle d-flex align-items-center justify-content-center" 
+                   style="width: 32px; height: 32px; background: #10b981; color: white; font-size: 12px;">
+                <i class="fas fa-seedling"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">TH 2022</div>
+                <div class="text-xs text-muted">Kemenhut</div>
+              </div>
+            </label>
+          </div>
+          
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="layerTH2025" checked>
+            <label class="form-check-label d-flex align-items-center" for="layerTH2025">
+              <div class="me-3 p-2 rounded-circle d-flex align-items-center justify-content-center" 
+                   style="width: 32px; height: 32px; background: #3b82f6; color: white; font-size: 12px;">
+                <i class="fas fa-building"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">TH 2025</div>
+                <div class="text-xs text-muted">IKN</div>
+              </div>
+            </label>
+          </div>
+          
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="layerKemenhut">
+            <label class="form-check-label d-flex align-items-center" for="layerKemenhut">
+              <div class="me-3 p-2 rounded-circle d-flex align-items-center justify-content-center" 
+                   style="width: 32px; height: 32px; background: #f59e0b; color: white; font-size: 12px;">
+                <i class="fas fa-university"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">Kemenhut</div>
+                <div class="text-xs text-muted">Lainnya</div>
+              </div>
+            </label>
+          </div>
+          
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="layerSwasta">
+            <label class="form-check-label d-flex align-items-center" for="layerSwasta">
+              <div class="me-3 p-2 rounded-circle d-flex align-items-center justify-content-center" 
+                   style="width: 32px; height: 32px; background: #ef4444; color: white; font-size: 12px;">
+                <i class="fas fa-industry"></i>
+              </div>
+              <div>
+                <div class="fw-semibold">Swasta</div>
+                <div class="text-xs text-muted">Perusahaan</div>
+              </div>
+            </label>
+          </div>
+          
+          <hr class="my-3 opacity-25">
+          
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="showAll" checked>
+            <label class="form-check-label fw-semibold text-primary" for="showAll">
+              <i class="fas fa-eye me-2"></i>Tampilkan Semua
+            </label>
+          </div>
+          
+          <button class="btn btn-outline-primary w-100 mt-3 btn-sm" onclick="resetAllLayers()">
+            <i class="fas fa-refresh me-1"></i>Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="card legend mt-4">
+        <div class="card-header bg-gradient text-white border-0 p-3" 
+             style="background: linear-gradient(135deg, #10b981, #059669) !important;">
+          <i class="fas fa-list me-2"></i>
+          <strong>Legenda</strong>
+        </div>
+        <div class="card-body p-3 pt-0" id="legendContent">
+          <!-- Dynamic legend -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <div class="info-panel">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h5 class="fw-bold mb-2">
+              <i class="fas fa-circle-info me-2 text-primary"></i>
+              Petunjuk Penggunaan
+            </h5>
+            <div class="row text-sm">
+              <div class="col-md-4 mb-2">
+                <kbd class="bg-light px-2 py-1 me-1">F</kbd>
+                Fullscreen
+              </div>
+              <div class="col-md-4 mb-2">
+                <kbd class="bg-light px-2 py-1 me-1">L</kbd>
+                Lokasi Saya
+              </div>
+              <div class="col-md-4 mb-2">
+                <i class="fas fa-mouse-pointer me-1"></i>
+                Hover untuk detail
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 text-lg-end text-md-start">
+            <button class="btn btn-outline-primary btn-sm me-2" onclick="map.locate({setView: true})">
+              <i class="fas fa-location-dot me-1"></i>
+              Lokasi Saya
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="exportMap()">
+              <i class="fas fa-download me-1"></i>
+              Export PNG
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="position-fixed w-100 h-100 bg-white d-flex align-items-center justify-content-center" 
+     style="z-index: 99999; display: none;">
+  <div class="text-center">
+    <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <div class="fw-semibold text-primary">Memuat Peta RHL IKN...</div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+// Show loading
+document.getElementById('loadingOverlay').style.display = 'flex';
+
+// Sample data (GANTI DENGAN DATA GEOJSON ANDA)
+const dataRHL = {
+  "type": "FeatureCollection",
+  "features": [
+    // Contoh data - ganti dengan data asli
+    {"type": "Feature", "properties": {"Kategori": "TH 2022", "Pemilik": "Kemenhut", "Luas": 125.5}, "geometry": {"type": "Polygon", "coordinates": [[[116.70,-0.96],[116.71,-0.96],[116.71,-0.95],[116.70,-0.95],[116.70,-0.96]]]}},
+    {"type": "Feature", "properties": {"Kategori": "TH 2025", "Pemilik": "IKN", "Luas": 89.2}, "geometry": {"type": "Polygon", "coordinates": [[[116.72,-0.97],[116.73,-0.97],[116.73,-0.96],[116.72,-0.96],[116.72,-0.97]]]}}
+  ]
+};
+
+// [MASUKKAN SELURUH FUNGSI JAVASCRIPT DARI KODE SEBELUMNYA DI SINI]
+
+// Tambahan fungsi reset
+function resetAllLayers() {
+  document.querySelectorAll('.form-check-input:not(#showAll)').forEach(cb => {
+    cb.checked = true;
+    cb.dispatchEvent(new Event('change'));
+  });
+  updateStats();
+  updateLegend();
+}
+
+// Hide loading setelah semuanya siap
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loadingOverlay').style.display = 'none';
+  }, 2000);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Orchid Garden Nusantara – IKN</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --green-dark:  #1b4332;
+      --green-mid:   #2d6a4f;
+      --green-light: #40916c;
+      --green-pale:  #d8f3dc;
+      --gold:        #b89a4a;
+      --gold-light:  #f0d98c;
+      --cream:       #fdfaf4;
+      --text:        #1a1a1a;
+      --muted:       #5a6a60;
+    }
+
+    * { box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--cream); margin: 0; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--green-dark);
+      color: #cde8d8;
+      font-size: .78rem;
+      padding: 6px 0;
+      border-bottom: 2px solid var(--gold);
+    }
+    .topbar a { color: #cde8d8; text-decoration: none; }
+    .topbar a:hover { color: var(--gold-light); }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(27,67,50,.12);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      background: var(--green-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .brand-text .brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+    .brand-text .brand-sub {
+      font-size: .7rem;
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .nav-link {
+      font-weight: 600;
+      font-size: .88rem;
+      color: var(--green-dark) !important;
+      padding: 22px 16px !important;
+      position: relative;
+      transition: color .2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 16px; right: 16px;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform .25s;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after { transform: scaleX(1); }
+    .nav-link:hover { color: var(--green-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 82vh;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 50%, #1a3a2a 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(184,154,74,.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(64,145,108,.2) 0%, transparent 50%);
+    }
+    /* decorative orchid circles */
+    .hero-deco {
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 450px; height: 450px;
+      border-radius: 50%;
+      border: 60px solid rgba(255,255,255,.04);
+    }
+    .hero-deco2 {
+      position: absolute;
+      bottom: -80px; right: 100px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      border: 40px solid rgba(184,154,74,.12);
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(184,154,74,.25);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p {
+      color: rgba(255,255,255,.82);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 580px;
+    }
+    .btn-hero {
+      background: var(--gold);
+      color: var(--green-dark);
+      font-weight: 700;
+      padding: 13px 30px;
+      border-radius: 4px;
+      border: none;
+      font-size: .95rem;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-hero:hover { background: var(--gold-light); color: var(--green-dark); transform: translateY(-2px); }
+    .btn-hero-outline {
+      border: 2px solid rgba(255,255,255,.5);
+      color: #fff;
+      font-weight: 700;
+      padding: 11px 28px;
+      border-radius: 4px;
+      font-size: .95rem;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 8px;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-hero-outline:hover { border-color: #fff; background: rgba(255,255,255,.1); color: #fff; }
+
+    /* hero image side */
+    .hero-img-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-img-frame {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-light), var(--green-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      border: 8px solid rgba(184,154,74,.3);
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--green-dark);
+      padding: 28px 0;
+      border-top: 3px solid var(--gold);
+    }
+    .stat-item { text-align: center; padding: 8px 0; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+    .stat-label {
+      font-size: .78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.7);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      margin-top: 4px;
+    }
+    .stat-divider {
+      width: 1px;
+      background: rgba(255,255,255,.15);
+      align-self: stretch;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 72px 0; }
+    .section-label {
+      display: inline-block;
+      background: var(--green-pale);
+      color: var(--green-mid);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1.25;
+    }
+    .section-title span { color: var(--gold); }
+    .section-divider {
+      width: 56px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px;
+      margin: 16px 0 24px;
+    }
+
+    /* ── ORCHID CARDS ── */
+    .orchid-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(27,67,50,.08);
+      transition: transform .25s, box-shadow .25s;
+      height: 100%;
+    }
+    .orchid-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(27,67,50,.18);
+    }
+    .orchid-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, var(--green-pale), #b7e4c7);
+    }
+    .orchid-card-img-placeholder {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--green-pale) 0%, #b7e4c7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+    .orchid-card-body { padding: 20px; }
+    .orchid-card-genus {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--green-light);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .orchid-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin: 4px 0 8px;
+    }
+    .orchid-card-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+    .orchid-tag {
+      display: inline-block;
+      background: var(--green-pale);
+      color: var(--green-mid);
+      font-size: .7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 10px;
+    }
+
+    /* ── ABOUT ── */
+    .about-bg {
+      background: linear-gradient(135deg, var(--green-pale) 0%, #f0faf3 100%);
+      border-radius: 16px;
+      padding: 52px;
+    }
+    .about-icon-box {
+      width: 56px; height: 56px;
+      background: var(--green-dark);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .about-point h6 { font-weight: 700; color: var(--green-dark); margin: 0 0 4px; }
+    .about-point p { font-size: .88rem; color: var(--muted); margin: 0; }
+
+    /* ── LAYANAN ── */
+    .layanan-card {
+      background: #fff;
+      border: 1px solid rgba(27,67,50,.1);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform .2s, box-shadow .2s;
+      height: 100%;
+    }
+    .layanan-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(27,67,50,.12); }
+    .layanan-icon {
+      width: 64px; height: 64px;
+      background: var(--green-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--green-dark);
+      margin: 0 auto 18px;
+    }
+    .layanan-card h5 {
+      font-weight: 700;
+      color: var(--green-dark);
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    .layanan-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: var(--green-mid);
+      padding: 56px 0;
+    }
+    .info-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .info-strip p { color: rgba(255,255,255,.8); font-size: .95rem; }
+    .btn-info-strip {
+      background: var(--gold);
+      color: var(--green-dark);
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 4px;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: background .2s;
+    }
+    .btn-info-strip:hover { background: var(--gold-light); color: var(--green-dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111e17;
+      color: rgba(255,255,255,.7);
+      padding: 56px 0 0;
+    }
+    footer h6 {
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: .05em;
+      font-size: .85rem;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    footer a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    footer a:hover { color: var(--gold-light); }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a::before { content: '›  '; color: var(--gold); }
+    .footer-brand-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      margin-top: 48px;
+      padding: 18px 0;
+      font-size: .8rem;
+      color: rgba(255,255,255,.4);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-bg { padding: 28px 20px; }
+      .hero { min-height: auto; padding: 60px 0; }
+      .hero-img-wrap { margin-top: 40px; }
+      .hero-img-frame { max-width: 280px; font-size: 6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="d-flex gap-3">
+      <span><i class="fa fa-map-marker-alt me-1"></i>Ibu Kota Nusantara (IKN), Kalimantan Timur</span>
+      <span class="d-none d-md-inline">|</span>
+      <span class="d-none d-md-inline"><i class="fa fa-leaf me-1"></i>Lingkungan Hidup &amp; Sumber Daya Alam OIKN</span>
+    </div>
+    <div class="d-flex gap-3">
+      <a href="#"><i class="fab fa-instagram me-1"></i>Instagram</a>
+      <a href="#"><i class="fab fa-facebook me-1"></i>Facebook</a>
+      <a href="#"><i class="fa fa-envelope me-1"></i>Kontak</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <div class="brand-logo">🌸</div>
+      <div class="brand-text">
+        <div class="brand-title">Orchid Garden Nusantara</div>
+        <div class="brand-sub">Taman Konservasi Anggrek • IKN</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#koleksi">Koleksi Anggrek</a></li>
+        <li class="nav-item"><a class="nav-link" href="#layanan">Layanan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-deco2"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 hero-content">
+        <div class="hero-badge"><i class="fa fa-seedling me-2"></i>Kawasan Konservasi Anggrek • IKN</div>
+        <h1>Orchid Garden<br><span>Nusantara</span></h1>
+        <p>Taman tematik di Ibu Kota Nusantara yang dikembangkan sebagai pusat pariwisata, edukasi, dan pelestarian keanekaragaman anggrek Indonesia. Merawat warisan hayati bangsa untuk generasi mendatang.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#koleksi" class="btn-hero"><i class="fa fa-binoculars me-2"></i>Jelajahi Koleksi</a>
+          <a href="#tentang" class="btn-hero-outline"><i class="fa fa-info-circle me-2"></i>Selengkapnya</a>
+        </div>
+      </div>
+      <div class="col-lg-5 hero-img-wrap">
+        <div class="hero-img-frame">🌺</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="row align-items-center text-center g-3">
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number">40+</div>
+        <div class="stat-label">Jenis Anggrek</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number">14</div>
+        <div class="stat-label">Genus Koleksi</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Spesies Indonesia</div>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <div class="stat-number">IKN</div>
+        <div class="stat-label">Ibu Kota Nusantara</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TENTANG -->
+<section id="tentang">
+  <div class="container">
+    <div class="about-bg">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="section-label">Tentang Kami</div>
+          <h2 class="section-title">Menjaga <span>Kekayaan Hayati</span> Bangsa</h2>
+          <div class="section-divider"></div>
+          <p style="color:var(--muted);line-height:1.8;">Orchid Garden Nusantara hadir sebagai wujud komitmen pelestarian flora endemik Indonesia. Berfokus pada konservasi anggrek asli nusantara, taman ini menjadi ruang edukasi sekaligus destinasi wisata ilmiah di jantung IKN.</p>
+          <p style="color:var(--muted);line-height:1.8;">Koleksi mencakup genus <em>Phalaenopsis, Dendrobium, Arachnis, Coelogyne, Cymbidium,</em> hingga <em>Vanda</em> — baik spesies alami maupun hibrida unggulan hasil penelitian.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="d-flex flex-column gap-4">
+            <div class="d-flex gap-3 align-items-start about-point">
+              <div class="about-icon-box"><i class="fa fa-leaf"></i></div>
+              <div>
+                <h6>Konservasi Anggrek Endemik</h6>
+                <p>Melindungi dan memperbanyak spesies anggrek asli Indonesia yang memiliki nilai konservasi tinggi dan terancam kepunahan.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-start about-point">
+              <div class="about-icon-box"><i class="fa fa-flask"></i></div>
+              <div>
+                <h6>Penelitian &amp; Pengembangan</h6>
+                <p>Mendukung riset ilmiah mengenai budidaya, persilangan, dan potensi ekonomi tanaman anggrek tropis Indonesia.</p>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-start about-point">
+              <div class="about-icon-box"><i class="fa fa-graduation-cap"></i></div>
+              <div>
+                <h6>Edukasi &amp; Wisata Ilmiah</h6>
+                <p>Menyediakan wahana edukasi terbuka untuk pelajar, akademisi, dan masyarakat umum tentang kekayaan flora Indonesia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KOLEKSI ANGGREK -->
+<section id="koleksi" style="background:#f6fbf8;">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">Koleksi Taman</div>
+      <h2 class="section-title">Ragam <span>Jenis Anggrek</span></h2>
+      <div class="section-divider mx-auto"></div>
+      <p style="color:var(--muted);max-width:580px;margin:0 auto;">Lebih dari 40 jenis anggrek dari berbagai genus tumbuh dan terpelihara di Orchid Garden Nusantara.</p>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌸</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Cymbidium</div>
+            <div class="orchid-card-name">Cymbidium</div>
+            <p class="orchid-card-desc">Anggrek dengan bunga bergerombol indah, populer sebagai tanaman hias dan simbol kemewahan di berbagai budaya Asia.</p>
+            <span class="orchid-tag">Konservasi Tinggi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌼</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Dendrobium</div>
+            <div class="orchid-card-name">Dendrobium</div>
+            <p class="orchid-card-desc">Genus terbesar anggrek Indonesia dengan ratusan spesies, dari hutan dataran rendah hingga pegunungan tinggi.</p>
+            <span class="orchid-tag">Endemik Indonesia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌺</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Phalaenopsis</div>
+            <div class="orchid-card-name">Phalaenopsis</div>
+            <p class="orchid-card-desc"><em>Phalaenopsis amabilis</em> — anggrek bulan, ikon flora nasional Indonesia yang melambangkan keindahan dan keanggunan.</p>
+            <span class="orchid-tag">Flora Nasional</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">💐</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Coelogyne</div>
+            <div class="orchid-card-name">Coelogyne</div>
+            <p class="orchid-card-desc"><em>Coelogyne pandurata</em>, anggrek hitam khas Kalimantan dengan bunga berwarna langka dan aroma yang memukau.</p>
+            <span class="orchid-tag">Khas Kalimantan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌷</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Vanda</div>
+            <div class="orchid-card-name">Vanda</div>
+            <p class="orchid-card-desc">Anggrek epifit dengan bunga besar berwarna-warni, tumbuh menggantung tanpa media tanah dan menyukai cahaya penuh.</p>
+            <span class="orchid-tag">Tropis Unggulan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌻</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Bulbophyllum</div>
+            <div class="orchid-card-name">Bulbophyllum</div>
+            <p class="orchid-card-desc">Salah satu genus anggrek terbesar dan paling beragam di dunia, banyak ditemukan di hutan hujan tropis Kalimantan.</p>
+            <span class="orchid-tag">Hutan Hujan Tropis</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌹</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Arachnis</div>
+            <div class="orchid-card-name">Arachnis</div>
+            <p class="orchid-card-desc">Anggrek laba-laba dengan bentuk bunga unik menyerupai kaki laba-laba, tumbuh menjalar dan menyukai sinar matahari penuh.</p>
+            <span class="orchid-tag">Unik &amp; Langka</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌾</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Bromheadia</div>
+            <div class="orchid-card-name">Bromheadia</div>
+            <p class="orchid-card-desc">Anggrek terestrial yang tumbuh di lahan gambut dan hutan sekunder, khas ekosistem Kalimantan dan Sumatera.</p>
+            <span class="orchid-tag">Lahan Gambut</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <div class="orchid-card">
+          <div class="orchid-card-img-placeholder">🌿</div>
+          <div class="orchid-card-body">
+            <div class="orchid-card-genus">Genus Papilionanthe</div>
+            <div class="orchid-card-name">Papilionanthe</div>
+            <p class="orchid-card-desc">Anggrek ramping dengan bunga cantik berwarna ungu-putih, sering dijadikan bunga potong berkualitas ekspor.</p>
+            <span class="orchid-tag">Ekspor Unggulan</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="#" class="btn-hero" style="background:var(--green-mid);color:#fff;">
+        <i class="fa fa-th-list me-2"></i>Lihat Semua Genus (14+)
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label">Fasilitas &amp; Layanan</div>
+      <h2 class="section-title">Apa yang Kami <span>Tawarkan</span></h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="layanan-card">
+          <div class="layanan-icon"><i class="fa fa-binoculars"></i></div>
+          <h5>Wisata Taman</h5>
+          <p>Kunjungan langsung ke area taman untuk menikmati keindahan dan keragaman koleksi anggrek tropis Indonesia.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="layanan-card">
+          <div class="layanan-icon"><i class="fa fa-chalkboard-teacher"></i></div>
+          <h5>Program Edukasi</h5>
+          <p>Workshop, seminar, dan tur edukasi untuk pelajar, mahasiswa, dan kelompok masyarakat yang berminat.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="layanan-card">
+          <div class="layanan-icon"><i class="fa fa-microscope"></i></div>
+          <h5>Riset Ilmiah</h5>
+          <p>Fasilitas penelitian terbuka bagi peneliti dan akademisi yang mengkaji keanekaragaman hayati anggrek.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="layanan-card">
+          <div class="layanan-icon"><i class="fa fa-seedling"></i></div>
+          <h5>Pembibitan</h5>
+          <p>Program propagasi dan distribusi bibit anggrek endemik untuk mendukung upaya pelestarian di luar kawasan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="info-strip">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <h2>Kunjungi Orchid Garden Nusantara</h2>
+        <p class="mb-0">Taman konservasi anggrek di jantung Ibu Kota Nusantara, Kalimantan Timur. Dibuka untuk wisata ilmiah, edukasi, dan kegiatan penelitian.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="#kontak" class="btn-info-strip"><i class="fa fa-map-marker-alt me-2"></i>Rencanakan Kunjungan</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="kontak">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="brand-logo" style="background:var(--green-mid);">🌸</div>
+          <div class="footer-brand-title">Orchid Garden Nusantara</div>
+        </div>
+        <p style="font-size:.88rem;line-height:1.8;">Kawasan taman tematik konservasi anggrek di Ibu Kota Nusantara, di bawah naungan Lingkungan Hidup dan Sumber Daya Alam OIKN.</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" style="color:var(--gold-light);font-size:1.3rem;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="color:var(--gold-light);font-size:1.3rem;"><i class="fab fa-facebook"></i></a>
+          <a href="#" style="color:var(--gold-light);font-size:1.3rem;"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6>Navigasi</h6>
+        <ul>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#koleksi">Koleksi Anggrek</a></li>
+          <li><a href="#layanan">Layanan</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6>Genus Koleksi</h6>
+        <ul>
+          <li><a href="#">Phalaenopsis</a></li>
+          <li><a href="#">Dendrobium</a></li>
+          <li><a href="#">Vanda</a></li>
+          <li><a href="#">Coelogyne</a></li>
+          <li><a href="#">Cymbidium</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Informasi Kontak</h6>
+        <ul class="list-unstyled" style="font-size:.88rem;">
+          <li class="mb-2"><i class="fa fa-map-marker-alt me-2" style="color:var(--gold);"></i>Ibu Kota Nusantara (IKN), Kalimantan Timur</li>
+          <li class="mb-2"><i class="fa fa-envelope me-2" style="color:var(--gold);"></i>orchidgarden@ikn.go.id</li>
+          <li class="mb-2"><i class="fa fa-phone me-2" style="color:var(--gold);"></i>(0xxx) xxxx-xxxx</li>
+          <li><i class="fa fa-clock me-2" style="color:var(--gold);"></i>Senin – Jumat, 08.00 – 16.00 WITA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2025 Orchid Garden Nusantara – Lingkungan Hidup &amp; Sumber Daya Alam OIKN</span>
+      <span>Ibu Kota Nusantara, Kalimantan Timur</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+  // active nav on scroll
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(l => {
+      l.classList.remove('active');
+      if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
